@@ -1,0 +1,209 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Product Sans', Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #fff;
+  color: #202124;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 15px 25px;
+  font-size: 14px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-right a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.nav-right a:hover {
+  text-decoration: underline;
+}
+
+.profile {
+  width: 32px;
+  height: 32px;
+  background: #ccc;
+  border-radius: 50%;
+}
+
+#themeToggle {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* MAIN */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo img {
+  width: 272px;
+  margin-bottom: 30px;
+}
+
+/* SEARCH */
+.search-container {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dfe1e5;
+  border-radius: 24px;
+  padding: 10px 15px;
+  box-shadow: 0 1px 6px rgba(32,33,36,.28);
+  margin-bottom: 30px;
+  transition: all 0.3s ease;
+}
+
+/* 🔥 Animated Focus Glow */
+.search-container:focus-within {
+  box-shadow: 0 0 8px rgba(66,133,244,0.6);
+  border-color: #4285F4;
+}
+
+.search-container input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 8px;
+  background: transparent;
+  color: inherit;
+}
+
+.search-icon,
+.mic-icon {
+  color: #9aa0a6;
+  font-size: 20px;
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.buttons button {
+  position: relative;
+  overflow: hidden;
+  background: #f8f9fa;
+  border: 1px solid #f8f9fa;
+  padding: 10px 18px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 🌈 Ripple Effect */
+.buttons button span {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple 600ms linear;
+  background: rgba(0,0,0,0.2);
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.buttons button:hover {
+  border: 1px solid #dadce0;
+}
+
+/* LANGUAGE */
+.languages {
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+.languages a {
+  margin: 0 6px;
+  text-decoration: none;
+  color: #1a0dab;
+}
+
+/* FOOTER */
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #f2f2f2;
+  font-size: 14px;
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #202124;
+    color: #e8eaed;
+  }
+
+  .search-container {
+    background: #303134;
+    border: 1px solid #5f6368;
+  }
+
+  footer {
+    background: #171717;
+  }
+
+  .buttons button {
+    background: #303134;
+    border: 1px solid #303134;
+    color: #e8eaed;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .logo img {
+    width: 180px;
+  }
+
+  .search-container {
+    width: 90%;
+  }
+
+  .buttons {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .buttons button {
+    width: 100%;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+}

@@ -1,0 +1,1 @@
+"# Google-Clone"  initgit add .git commit -m "first commit"git branch -M maingit remote add origin https://github.com/sriramnandan31052005-stack/Google-Clone.gitgit push -u origin main
